@@ -26,7 +26,7 @@
 <link rel="preload" as="image" href="img/ganesha.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Great+Vibes&family=Parisienne&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#fdf8f2; --blush:#f6e3d6; --blush-d:#ebc9b2; --lav:#c07a52; --lav-d:#9a4a2a; --sage:#b9906f;
@@ -98,9 +98,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #stage.live .om-line{opacity:1;transform:none}
 .om-line b{display:inline-block;font-family:var(--caps);font-weight:600;font-size:clamp(14px,4.2vw,18px);letter-spacing:.2em;color:#5a2c18;
   text-shadow:0 0 8px #fff8ef,0 0 16px #fff3e6,0 0 2px #fff}
+.om-line b[lang=hi]{font-family:'Tiro Devanagari Hindi',var(--caps);letter-spacing:.06em;font-size:clamp(17px,5vw,22px)}
 .om-line svg{display:block;width:170px;height:14px;margin:8px auto 0}
 .shloka{position:absolute;left:6%;right:6%;bottom:max(22px,3.5vh);z-index:3;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.6s ease,transform 1.6s ease}
 #stage.glow .shloka{opacity:1;transform:none}
+.shloka p[lang=hi]{font-family:'Tiro Devanagari Hindi',var(--serif);font-style:normal;font-size:clamp(16px,4.6vw,19px);line-height:1.7}
 .shloka p{font-style:italic;font-size:clamp(15px,4.3vw,18px);line-height:1.5;color:var(--plum)}
 
 /* ---------- 3. Couple hero ---------- */
@@ -403,10 +405,10 @@ body.hero-on .art{opacity:1;transform:none}
   <span class="lantern" style="left:88.5%;top:49%;animation-delay:-.4s"></span>
   <canvas id="sparkle"></canvas>
   <div class="om-line">
-    <b>|| SHREE GANESHAYA NAMAH ||</b>
+    <b lang="hi">॥ श्री गणेशाय नमः ॥</b>
   </div>
   <div class="shloka">
-    <p>Vakratunda Mahakaya, Suryakoti Samaprabha,<br>Nirvighnam Kuru Me Deva, Sarva-Kaaryeshu Sarvada</p>
+    <p lang="hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
   </div>
 </div>
 
