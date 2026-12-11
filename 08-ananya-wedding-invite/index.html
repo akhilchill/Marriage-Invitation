@@ -216,19 +216,13 @@ body.hero-on .art{opacity:1;transform:none}
 .mhs-art{border-radius:22px}.mhs-art .inner{border-radius:16px}
 .haldi .dress{font-family:var(--script);font-size:32px;line-height:1.1;color:#b8891f;margin-top:26px}
 .haldi .dress+.colours{margin-top:8px}
-/* ---------- Little black Labrador running across the Mehndi, Haldi & Sangeet section ---------- */
-.dog-track{position:relative;height:60px;margin:20px -24px 0;overflow:hidden}
-.dog{position:absolute;bottom:0;left:-90px;width:78px;animation:dogrun 8s linear infinite}
+/* ---------- Black Labrador: runs in, leaps to catch a ball mid-air, trots off with it (driven by the script at the end) ---------- */
+.dog-track{position:relative;height:150px;margin:10px -24px 0;overflow:hidden}
+.dog{position:absolute;left:0;bottom:4px;width:124px;transform:translateX(-140px);will-change:transform}
 .dog svg{display:block;width:100%;height:auto;overflow:visible}
-.dog-body{animation:dogbob .36s ease-in-out infinite alternate}
-.dog .leg{transform-box:fill-box;transform-origin:50% 10%;animation:dogleg .36s ease-in-out infinite alternate}
-.dog .leg.bk,.dog .leg.fr2{animation-direction:alternate-reverse}
-.dog .tail{transform-box:fill-box;transform-origin:100% 100%;animation:dogtail .3s ease-in-out infinite alternate}
-@keyframes dogrun{from{left:-90px}to{left:calc(100% + 10px)}}
-@keyframes dogbob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-@keyframes dogleg{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
-@keyframes dogtail{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
-@media (prefers-reduced-motion:reduce){.dog,.dog-body,.dog .leg,.dog .tail{animation:none}.dog{left:calc(50% - 39px)}}
+.dog .mouth-ball{opacity:0}
+.dog .dog-shadow{transform-box:fill-box;transform-origin:center}
+.dog-ball{position:absolute;left:0;top:0;width:15px;height:15px;opacity:0;will-change:transform}
 /* ---------- Wedding card (mandap background) ---------- */
 .wed-card{position:relative;width:min(88vw,430px);margin:18px auto 0;padding:7px;border-radius:22px;
   background:linear-gradient(135deg,#7d5538,#e3bf9c 25%,#f8e6d4 45%,#c08e6a 65%,#efd2b8 85%,#7d5538);box-shadow:0 22px 50px rgba(110,60,70,.25)}
@@ -375,27 +369,46 @@ body.hero-on .art{opacity:1;transform:none}
     <p class="dress fade d4">Dress Code</p>
     <div class="colours fade d4"><span><i style="background:#6b8e3d"></i>GREEN</span></div>
     <div class="dog-track" aria-hidden="true">
+      <svg class="dog-ball fly" viewBox="-10 -10 20 20"><circle r="9" fill="url(#tball)"/><path d="M-8 -3 C-3 0 -3 5 -6 8 M8 3 C3 0 3 -5 6 -8" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/></svg>
       <div class="dog">
-        <svg viewBox="0 0 120 70">
-          <ellipse class="dog-shadow" cx="60" cy="66" rx="34" ry="3.5" fill="rgba(60,40,20,.18)"/>
-          <g class="dog-body">
-            <path class="tail" d="M31 30 C22 26 16 20 12 13" fill="none" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round"/>
-            <g class="leg bk"><rect x="33" y="36" width="7" height="24" rx="3.5" fill="#141414"/></g>
-            <g class="leg fr"><rect x="79" y="36" width="7" height="24" rx="3.5" fill="#141414"/></g>
-            <ellipse cx="58" cy="34" rx="30" ry="13" fill="#1f1f1f"/>
-            <path d="M78 28 C84 18 88 14 92 14 L96 30 C90 38 84 40 78 40Z" fill="#1f1f1f"/>
-            <ellipse cx="92" cy="21" rx="12" ry="10" fill="#222"/>
-            <ellipse cx="104" cy="25" rx="9" ry="5.8" fill="#222"/>
-            <circle cx="112" cy="23.5" r="2.4" fill="#000"/>
-            <path d="M85 15 C80 18 80 28 84 32 C88 30 89 21 88 16Z" fill="#0e0e0e"/>
-            <circle cx="96" cy="18.5" r="1.6" fill="#fff"/><circle cx="96.4" cy="18.6" r="1" fill="#2a1a10"/>
-            <path d="M101 29 C104 31 108 31 110 29" fill="none" stroke="#000" stroke-width="1" stroke-linecap="round"/>
-            <path class="tongue" d="M104 30 C104 35 108 35 108 30Z" fill="#e86a7a"/>
-            <path d="M83 20 C87 28 89 33 86 39" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="87" cy="37" r="2" fill="#e7c34b"/>
-            <ellipse cx="55" cy="26" rx="18" ry="3.5" fill="#fff" opacity=".12"/>
-            <g class="leg bk2"><rect x="40" y="37" width="7" height="24" rx="3.5" fill="#1f1f1f"/></g>
-            <g class="leg fr2"><rect x="72" y="37" width="7" height="24" rx="3.5" fill="#1f1f1f"/></g>
+        <svg viewBox="0 0 170 100">
+          <defs>
+            <linearGradient id="labFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b3d"/><stop offset=".35" stop-color="#1e1e20"/><stop offset="1" stop-color="#0f0f10"/></linearGradient>
+            <radialGradient id="tball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1f78a"/><stop offset=".6" stop-color="#cddc39"/><stop offset="1" stop-color="#9aa52a"/></radialGradient>
+          </defs>
+          <ellipse class="dog-shadow" cx="85" cy="96" rx="46" ry="4" fill="rgba(60,40,20,.2)"/>
+          <g class="dog-rig">
+            <g class="leg far back" data-x="46" data-y="50" transform="translate(46 50)">
+              <ellipse cx="0" cy="7" rx="9" ry="11" fill="#121213"/>
+              <rect x="-3.6" y="0" width="7.2" height="21" rx="3.6" fill="#121213"/>
+              <g class="shin" transform="translate(0 19)"><rect x="-3.2" y="0" width="6.4" height="19" rx="3.2" fill="#121213"/><ellipse cx="2" cy="19" rx="5.2" ry="3" fill="#121213"/></g>
+            </g>
+            <g class="leg far front" data-x="114" data-y="50" transform="translate(114 50)">
+              <ellipse cx="0" cy="7" rx="6" ry="11" fill="#121213"/>
+              <rect x="-3.6" y="0" width="7.2" height="21" rx="3.6" fill="#121213"/>
+              <g class="shin" transform="translate(0 19)"><rect x="-3.2" y="0" width="6.4" height="19" rx="3.2" fill="#121213"/><ellipse cx="2" cy="19" rx="5.2" ry="3" fill="#121213"/></g>
+            </g>
+            <path class="tail" d="M34 42 C24 40 16 36 8 28" fill="none" stroke="#1a1a1b" stroke-width="8" stroke-linecap="round"/>
+            <path d="M30 46 C30 35 42 30 60 30 L98 30 C106 30 112 26 116 19 C120 12 126 9 134 9 C143 9 149 13 151 19 L160 23 C164 24.5 164 30.5 160 32 L149 35.5 C145 37.5 141 38.5 137 38.5 C131 40.5 126 47 122 53 C118 59 110 61 102 61 L58 63 C42 63 30 57 30 46 Z" fill="url(#labFur)"/>
+            <path d="M44 33 C60 29 90 29 104 31" fill="none" stroke="#5a5a5e" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+            <path d="M130 13 C123 15 121 27 125 34 C130 32 134 22 134 14 Z" fill="#0b0b0c"/>
+            <circle cx="140" cy="17.5" r="2" fill="#2b1608"/><circle cx="140.6" cy="16.9" r=".6" fill="#fff"/>
+            <ellipse cx="162" cy="26" rx="2.8" ry="2.2" fill="#000"/>
+            <path class="jaw" d="M150 32 C154 34 158 34 161 32" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="tongue" d="M152 33 C152 39 157 39 157 33Z" fill="#e2687a"/>
+            <path d="M114 22 C119 30 121 36 118 44" fill="none" stroke="#b3262f" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="119" cy="42" r="2.3" fill="#e7c34b"/>
+            <g class="mouth-ball"><circle cx="160" cy="33" r="8" fill="url(#tball)"/><path d="M153 30 C157 33 157 37 154 40 M167 36 C163 33 163 29 166 26" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/></g>
+            <g class="leg near back" data-x="52" data-y="52" transform="translate(52 52)">
+              <ellipse cx="0" cy="7" rx="10" ry="11" fill="#1d1d1f"/>
+              <rect x="-3.6" y="0" width="7.2" height="21" rx="3.6" fill="#1d1d1f"/>
+              <g class="shin" transform="translate(0 19)"><rect x="-3.2" y="0" width="6.4" height="19" rx="3.2" fill="#1d1d1f"/><ellipse cx="2" cy="19" rx="5.2" ry="3" fill="#1d1d1f"/></g>
+            </g>
+            <g class="leg near front" data-x="108" data-y="52" transform="translate(108 52)">
+              <ellipse cx="0" cy="7" rx="6.5" ry="11" fill="#1d1d1f"/>
+              <rect x="-3.6" y="0" width="7.2" height="21" rx="3.6" fill="#1d1d1f"/>
+              <g class="shin" transform="translate(0 19)"><rect x="-3.2" y="0" width="6.4" height="19" rx="3.2" fill="#1d1d1f"/><ellipse cx="2" cy="19" rx="5.2" ry="3" fill="#1d1d1f"/></g>
+            </g>
           </g>
         </svg>
       </div>
@@ -847,6 +860,64 @@ body.hero-on .art{opacity:1;transform:none}
     a.click();
   });
 })();
+</script>
+<script>
+{ // ---------- Labrador animation ----------
+  const track = document.querySelector('.dog-track');
+  if (track) {
+    const dog = track.querySelector('.dog'), rig = dog.querySelector('.dog-rig'), fly = track.querySelector('.dog-ball.fly');
+    const mouthBall = dog.querySelector('.mouth-ball'), tail = dog.querySelector('.tail'), tongue = dog.querySelector('.tongue'), shadow = dog.querySelector('.dog-shadow');
+    const legs = [...dog.querySelectorAll('.leg')].map(g => ({ g, shin: g.querySelector('.shin'), x: +g.dataset.x, y: +g.dataset.y,
+      front: g.classList.contains('front'), off: (g.classList.contains('front') ? Math.PI : 0) + (g.classList.contains('far') ? .55 : 0) }));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = 8000, DW = 124, S = DW / 170;
+    const lerp = (a, b, t) => a + (b - a) * t, clamp = t => Math.max(0, Math.min(1, t));
+    const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    function pose(gait, mode, tuck) {
+      for (const L of legs) {
+        let a, k;
+        if (mode === 'jump') { a = L.front ? -55 * tuck : 50 * tuck; k = L.front ? 70 * tuck : -60 * tuck; }
+        else if (mode === 'stand') { a = 0; k = 0; }
+        else { const ph = gait + L.off; a = (L.front ? 38 : 34) * Math.sin(ph); k = (L.front ? 1 : -1) * 48 * Math.max(0, Math.sin(ph + 1.2)); }
+        L.g.setAttribute('transform', `translate(${L.x} ${L.y}) rotate(${a.toFixed(1)})`);
+        L.shin.setAttribute('transform', `translate(0 19) rotate(${k.toFixed(1)})`);
+      }
+    }
+    function frame(now) {
+      const W = track.clientWidth, H = track.clientHeight, cx = W / 2 - DW / 2;
+      const p = (now % T) / T, gait = now / 55;
+      let x, y = 0, r = 0, mode = 'run', tuck = 0, bob = 0, hasBall = false, wag = Math.sin(now / 70) * 14;
+      if (p < .36) { x = lerp(-DW - 20, cx - 10, p / .36); bob = Math.abs(Math.sin(gait)) * 4; }
+      else if (p < .42) { x = cx - 10 + (p - .36) / .06 * 6; mode = 'run'; bob = 0; }
+      else if (p < .6) { const t = (p - .42) / .18; x = lerp(cx - 4, cx + 26, t); y = -Math.sin(Math.PI * t) * 62; r = lerp(-18, 16, ease(t)); mode = 'jump'; tuck = Math.sin(Math.PI * t); hasBall = t >= .5; }
+      else if (p < .9) { const t = (p - .6) / .3; x = lerp(cx + 26, W + 30, t); bob = Math.abs(Math.sin(gait)) * 4; hasBall = true; wag = Math.sin(now / 45) * 20; }
+      else { x = W + 40; hasBall = true; }
+      const top = H - 4 - 100 * S;
+      dog.style.transform = `translate(${x.toFixed(1)}px, ${(y - bob).toFixed(1)}px) rotate(${r.toFixed(1)}deg)`;
+      dog.style.transformOrigin = '55% 60%';
+      shadow.style.transform = `translateY(${(-(y - bob) / S).toFixed(1)}px) rotate(${(-r).toFixed(1)}deg) scale(${(1 + y / 160).toFixed(3)})`;
+      tail.setAttribute('transform', `rotate(${wag.toFixed(1)} 34 42)`);
+      pose(gait, mode, tuck);
+      mouthBall.style.opacity = hasBall ? 1 : 0;
+      tongue.style.opacity = hasBall ? 0 : 1;
+      // the ball: tossed in from the upper right, meets the mouth at the top of the leap
+      const catchX = cx + 11 + 160 * S - 7.5, catchY = top + 33 * S - 62 - 7.5;
+      if (p > .28 && p < .51) {
+        const t = (p - .28) / .23, sx = W + 10, sy = 6;
+        const bx = lerp(sx, catchX, t), by = lerp(sy, catchY, t) - Math.sin(Math.PI * t) * 40;
+        fly.style.opacity = 1; fly.style.transform = `translate(${bx.toFixed(1)}px, ${by.toFixed(1)}px) rotate(${(t * 540).toFixed(0)}deg)`;
+      } else fly.style.opacity = 0;
+      if (running) requestAnimationFrame(frame);
+    }
+    let running = false;
+    if (reduced) {
+      dog.style.transform = `translateX(${track.clientWidth / 2 - DW / 2}px)`; mouthBall.style.opacity = 1; pose(0, 'stand', 0);
+    } else {
+      new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; })
+        .observe(track);
+    }
+  }
+}
 </script>
 </body>
 </html>
