@@ -216,6 +216,12 @@ body.hero-on .art{opacity:1;transform:none}
 .mhs-art{border-radius:22px}.mhs-art .inner{border-radius:16px}
 .haldi .dress{font-family:var(--script);font-size:32px;line-height:1.1;color:#b8891f;margin-top:26px}
 .haldi .dress+.colours{margin-top:8px}
+/* ---------- Peeking Labrador: pops up over the top edge of the Mehndi, Haldi & Sangeet picture, then ducks back ---------- */
+.mhs-art{margin-top:84px}
+.mhs-art .peek{position:absolute;right:12%;bottom:calc(100% - 9px);width:min(28vw,118px);aspect-ratio:320/236;overflow:hidden;z-index:2;pointer-events:none}
+.mhs-art .peek img{display:block;width:100%;height:auto;transform:translateY(100%);animation:peekaboo 7s ease-in-out infinite 1.5s}
+@keyframes peekaboo{0%,12%{transform:translateY(100%)}22%{transform:translateY(-2%)}26%{transform:translateY(3%)}30%,38%{transform:translateY(0) rotate(0)}44%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(0) rotate(5deg)}56%,62%{transform:translateY(0) rotate(0)}72%,100%{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.mhs-art .peek img{animation:none;transform:none}}
 /* ---------- Black Labrador: runs in, leaps to catch a ball mid-air, trots off with it (driven by the script at the end) ---------- */
 .dog-track{position:relative;height:150px;margin:10px -24px 0;overflow:hidden}
 .dog{position:absolute;left:0;bottom:4px;width:124px;transform:translateX(-140px);will-change:transform}
@@ -360,7 +366,7 @@ body.hero-on .art{opacity:1;transform:none}
     <p class="lead fade">JOIN US FOR THE CELEBRATIONS</p>
     <h2 class="title fade d1">Mehndi, Haldi &amp; Sangeet</h2>
     <div class="rule fade d1">&#10047;</div>
-    <div class="art haldi-art mhs-art fade d2"><div class="inner"><img src="img/mehndi-haldi-sangeet.jpg" alt="Bride with mehndi-decorated hands beside a Mehndi Celebration sign" width="872" height="668" loading="lazy"></div></div>
+    <div class="art haldi-art mhs-art fade d2"><div class="peek" aria-hidden="true"><img src="img/peek-labrador.png" alt="" width="320" height="236"></div><div class="inner"><img src="img/mehndi-haldi-sangeet.jpg" alt="Bride with mehndi-decorated hands beside a Mehndi Celebration sign" width="872" height="668" loading="lazy"></div></div>
     <p class="when fade d2">24 FEBRUARY 2027</p>
     <p class="day fade d3">Wednesday</p>
     <p class="place fade d3">HOTEL GANGA VATIKA &middot; VARANASI</p>
