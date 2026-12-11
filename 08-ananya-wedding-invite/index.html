@@ -218,7 +218,7 @@ body.hero-on .art{opacity:1;transform:none}
 .haldi .dress+.colours{margin-top:8px}
 /* ---------- Peeking Labrador: pops up over the top edge of the Mehndi, Haldi & Sangeet picture, then ducks back ---------- */
 .mhs-art{margin-top:84px}
-.mhs-art .peek{position:absolute;right:12%;bottom:calc(100% - 9px);width:min(28vw,118px);aspect-ratio:320/236;overflow:hidden;z-index:2;pointer-events:none}
+.mhs-art .peek{position:absolute;left:62%;bottom:calc(100% - 9px);width:min(28vw,118px);aspect-ratio:320/236;overflow:hidden;z-index:2;pointer-events:none}
 .mhs-art .peek img{display:block;width:100%;height:auto;transform:translateY(100%);animation:peekaboo 7s ease-in-out infinite 1.5s}
 @keyframes peekaboo{0%,12%{transform:translateY(100%)}22%{transform:translateY(-2%)}26%{transform:translateY(3%)}30%,38%{transform:translateY(0) rotate(0)}44%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(0) rotate(5deg)}56%,62%{transform:translateY(0) rotate(0)}72%,100%{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.mhs-art .peek img{animation:none;transform:none}}
@@ -814,6 +814,23 @@ body.hero-on .art{opacity:1;transform:none}
     a.click();
   });
 })();
+</script>
+<script>
+{ // ---------- Peeking Labrador: pick a new spot along the top edge each time it ducks down ----------
+  const peek = document.querySelector('.mhs-art .peek');
+  if (peek) {
+    const img = peek.querySelector('img');
+    let last = -1;
+    const move = () => {
+      const max = 100 - (peek.offsetWidth / peek.parentElement.offsetWidth) * 100 - 4;
+      let pos;
+      do { pos = 4 + Math.random() * Math.max(0, max - 4); } while (last >= 0 && Math.abs(pos - last) < 18 && max > 30);
+      last = pos; peek.style.left = pos.toFixed(1) + '%';
+    };
+    move();
+    img.addEventListener('animationiteration', move);
+  }
+}
 </script>
 </body>
 </html>
