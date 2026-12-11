@@ -283,6 +283,11 @@ body.hero-on .art{opacity:1;transform:none}
   display:none;align-items:center;justify-content:center;background:rgba(255,253,250,.92);color:var(--plum);font-size:17px;
   box-shadow:0 3px 12px rgba(110,60,70,.25)}
 #music.show{display:flex}
+#autoscroll{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:14px;z-index:70;width:40px;height:40px;border-radius:50%;border:0;
+  display:none;align-items:center;justify-content:center;background:rgba(255,253,250,.92);color:var(--plum);font-size:12px;letter-spacing:-2px;
+  box-shadow:0 3px 12px rgba(110,60,70,.25);cursor:pointer}
+#autoscroll.show{display:flex}
+#autoscroll.off{opacity:.7;font-size:15px;letter-spacing:0}
 #music.off{opacity:.55}
 
 @media (prefers-reduced-motion:reduce){
@@ -530,6 +535,7 @@ body.hero-on .art{opacity:1;transform:none}
 <canvas id="petals"></canvas>
 <canvas id="confetti"></canvas>
 <button id="music" aria-label="Toggle music">&#9835;</button>
+<button id="autoscroll" aria-label="Pause auto-scroll">&#10074;&#10074;</button>
 <audio id="audio" src="music.mp3" preload="auto"></audio>
 
 <script>
@@ -654,40 +660,55 @@ body.hero-on .art{opacity:1;transform:none}
       document.body.classList.add('hero-on');
       petals(18000);
       setTimeout(checkFades, 1600);
-      idleTimer = setTimeout(startAutoScroll, 5000);
+      setAutoBtn(); idleTimer = setTimeout(startAutoScroll, 4000);
     }, reduced ? 50 : 1500);
   }
   cover.addEventListener('click', openCurtains);
   cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openCurtains(); });
 
-  // ---------- Gentle auto-scroll when the guest is idle ----------
-  // Starts 5 s after the inner page appears, only if the guest hasn't scrolled yet.
-  // The first touch, wheel, key or manual scroll turns it off for good. It pauses at the scratch heart until it is revealed.
-  let autoOn = false, idleTimer = null, userTookOver = false, ownScroll = false;
-  const SPEED = 55; // px per second
-  function userActive() {
-    userTookOver = true;
-    autoOn = false;
-    clearTimeout(idleTimer);
+  // ---------- Smooth auto-scroll ----------
+  // Starts 4 s after the inner page appears and glides down at a calm pace.
+  // A touch, wheel, key or manual scroll pauses it; it picks up again after 6 s of no input.
+  // It waits at the scratch heart until it is revealed, stops at the end, and the button pauses or plays it.
+  const SPEED = 38, RESUME_AFTER = 6000; // px per second, ms
+  let autoOn = false, idleTimer = null, autoPaused = false, autoDone = false, autoY = 0;
+  const autoBtn = $('autoscroll');
+  function setAutoBtn() {
+    autoBtn.classList.toggle('show', entered && !reduced && !autoDone);
+    autoBtn.classList.toggle('off', autoPaused);
+    autoBtn.innerHTML = autoPaused ? '&#9660;' : '&#10074;&#10074;';
+    autoBtn.setAttribute('aria-label', autoPaused ? 'Start auto-scroll' : 'Pause auto-scroll');
   }
-  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { if (entered) userActive(); }, { passive: true }));
-  addEventListener('scroll', () => { if (entered && !ownScroll) userActive(); ownScroll = false; }, { passive: true });
+  function stopAuto() { autoOn = false; clearTimeout(idleTimer); }
+  function userActive() {
+    if (!entered) return;
+    stopAuto();
+    if (!autoPaused && !autoDone) idleTimer = setTimeout(startAutoScroll, RESUME_AFTER);
+  }
+  ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(t => addEventListener(t, userActive, { passive: true }));
+  addEventListener('pointerdown', e => { if (e.target.closest('#autoscroll')) return; userActive(); }, { passive: true });
+  addEventListener('scroll', () => { if (autoOn && Math.abs(scrollY - autoY) > 4) userActive(); }, { passive: true });
+  autoBtn.addEventListener('click', () => {
+    autoPaused = !autoPaused;
+    if (autoPaused) stopAuto(); else { autoDone = false; startAutoScroll(); }
+    setAutoBtn();
+  });
   function startAutoScroll() {
-    if (!entered || reduced || autoOn || userTookOver) return;
-    autoOn = true;
-    let prev = performance.now(), carry = 0;
+    clearTimeout(idleTimer);
+    if (!entered || reduced || autoOn || autoPaused) return;
+    autoOn = true; autoDone = false; setAutoBtn();
+    autoY = scrollY;
+    let prev = performance.now(), v = 0;
     (function frame(t) {
       if (!autoOn) return;
       const dt = Math.min(64, t - prev); prev = t;
       const heart = box.getBoundingClientRect();
       const holdAtHeart = !revealed && heart.top < innerHeight * .28;
-      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-      if (atEnd) { autoOn = false; return; }
-      if (!holdAtHeart) {
-        carry += SPEED * dt / 1000;
-        const step = Math.floor(carry);
-        if (step) { carry -= step; ownScroll = true; scrollBy(0, step); }
-      }
+      const maxY = document.documentElement.scrollHeight - innerHeight;
+      if (autoY >= maxY - 1) { autoOn = false; autoDone = true; setAutoBtn(); return; }
+      v += ((holdAtHeart ? 0 : SPEED) - v) * Math.min(1, dt / 600); // ease in and out
+      autoY = Math.min(maxY, autoY + v * dt / 1000);
+      window.scrollTo(0, autoY);
       requestAnimationFrame(frame);
     })(prev);
   }
