@@ -554,7 +554,7 @@ body.hero-on .art{opacity:1;transform:none}
 
   // ---------- Music ----------
   const audio = $('audio'), musicBtn = $('music');
-  const MUSIC_START = 0, MUSIC_LOOP_AT = 57.5; // seconds into music.mp3
+  const MUSIC_START = 0, MUSIC_LOOP_AT = Infinity; // seconds into music.mp3 (Raanjhanaa instrumental plays through, then loops)
   function startMusic() {
     audio.volume = 0;
     const fromStart = () => { if (audio.currentTime < MUSIC_START) audio.currentTime = MUSIC_START; };
@@ -569,7 +569,6 @@ body.hero-on .art{opacity:1;transform:none}
     });
   }
   audio.addEventListener('ended', () => { audio.currentTime = MUSIC_START; audio.play(); });
-  // the flute track fades out by about 57.5 s and then has a few seconds of silence: loop back before the gap
   audio.addEventListener('timeupdate', () => { if (audio.currentTime >= MUSIC_LOOP_AT) audio.currentTime = MUSIC_START; });
   musicBtn.addEventListener('click', () => {
     if (audio.paused) { audio.play(); musicBtn.classList.remove('off'); }
