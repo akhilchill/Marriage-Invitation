@@ -217,11 +217,15 @@ body.hero-on .art{opacity:1;transform:none}
 .haldi .dress{font-family:var(--script);font-size:32px;line-height:1.1;color:#b8891f;margin-top:26px}
 .haldi .dress+.colours{margin-top:8px}
 /* ---------- Peeking Labrador: pops up over the top edge of the Mehndi, Haldi & Sangeet picture, then ducks back ---------- */
-.mhs-art{margin-top:84px}
-.mhs-art .peek{position:absolute;left:62%;bottom:calc(100% - 9px);width:min(28vw,118px);aspect-ratio:320/236;overflow:hidden;z-index:2;pointer-events:none}
-.mhs-art .peek img{display:block;width:100%;height:auto;transform:translateY(100%);animation:peekaboo 7s ease-in-out infinite 1.5s}
-@keyframes peekaboo{0%,12%{transform:translateY(100%)}22%{transform:translateY(-2%)}26%{transform:translateY(3%)}30%,38%{transform:translateY(0) rotate(0)}44%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(0) rotate(5deg)}56%,62%{transform:translateY(0) rotate(0)}72%,100%{transform:translateY(100%)}}
-@media (prefers-reduced-motion:reduce){.mhs-art .peek img{animation:none;transform:none}}
+.mhs-art{margin-top:100px}
+.mhs-art .peek{position:absolute;left:62%;bottom:calc(100% - 9px);width:min(34vw,140px);aspect-ratio:320/236;overflow:hidden;z-index:2;pointer-events:none}
+.mhs-art .peek-in{position:absolute;inset:0;transform:translateY(105%);animation:peekUp 7s cubic-bezier(.3,.7,.3,1) infinite 1.5s}
+.mhs-art .peek-dog{display:block;width:100%;height:auto;transform-origin:50% 92%;animation:peekTilt 7s ease-in-out infinite 1.5s}
+.mhs-art .peek-gift{position:absolute;left:-2%;bottom:-6%;width:42%;transform-origin:70% 90%;animation:giftOffer 7s ease-in-out infinite 1.5s;filter:drop-shadow(0 3px 3px rgba(80,50,10,.3))}
+@keyframes peekUp{0%,10%{transform:translateY(105%)}19%{transform:translateY(-9%)}23%{transform:translateY(4%)}27%{transform:translateY(-2%)}30%,64%{transform:translateY(0)}68%{transform:translateY(-5%)}76%,100%{transform:translateY(105%)}}
+@keyframes peekTilt{0%,30%{transform:rotate(0)}36%{transform:rotate(-9deg)}42%{transform:rotate(7deg)}48%{transform:rotate(-5deg)}54%{transform:rotate(3deg)}60%,100%{transform:rotate(0)}}
+@keyframes giftOffer{0%,24%{transform:translate(0,30%) rotate(-12deg)}31%{transform:translate(0,-6%) rotate(8deg)}36%{transform:translate(0,0) rotate(-4deg)}42%{transform:translate(0,-8%) rotate(6deg)}48%{transform:translate(0,0) rotate(-3deg)}54%{transform:translate(0,-5%) rotate(4deg)}60%,100%{transform:translate(0,0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.mhs-art .peek-in,.mhs-art .peek-dog,.mhs-art .peek-gift{animation:none;transform:none}}
 /* ---------- Wedding card (mandap background) ---------- */
 .wed-card{position:relative;width:min(88vw,430px);margin:18px auto 0;padding:7px;border-radius:22px;
   background:linear-gradient(135deg,#7d5538,#e3bf9c 25%,#f8e6d4 45%,#c08e6a 65%,#efd2b8 85%,#7d5538);box-shadow:0 22px 50px rgba(110,60,70,.25)}
@@ -359,7 +363,7 @@ body.hero-on .art{opacity:1;transform:none}
     <p class="lead fade">JOIN US FOR THE CELEBRATIONS</p>
     <h2 class="title fade d1">Mehndi, Haldi &amp; Sangeet</h2>
     <div class="rule fade d1">&#10047;</div>
-    <div class="art haldi-art mhs-art fade d2"><div class="peek" aria-hidden="true"><img src="img/peek-labrador.png" alt="" width="320" height="236"></div><div class="inner"><img src="img/mehndi-haldi-sangeet.jpg" alt="Bride with mehndi-decorated hands beside a Mehndi Celebration sign" width="872" height="668" loading="lazy"></div></div>
+    <div class="art haldi-art mhs-art fade d2"><div class="peek" aria-hidden="true"><div class="peek-in"><img class="peek-dog" src="img/peek-labrador.png" alt="" width="320" height="236"><svg class="peek-gift" viewBox="0 0 60 62"><defs><linearGradient id="gbox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#f2c230"/><stop offset="1" stop-color="#c99312"/></linearGradient><linearGradient id="glid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#e9b622"/></linearGradient></defs><rect x="6" y="26" width="48" height="34" rx="3" fill="url(#gbox)"/><rect x="3" y="18" width="54" height="11" rx="2.5" fill="url(#glid)"/><rect x="26" y="18" width="8" height="42" fill="#fffaf0"/><rect x="6" y="38" width="48" height="5" fill="#fffaf0" opacity=".85"/><path d="M30 18 C22 4 10 6 14 14 C16 18 24 18 30 18Z M30 18 C38 4 50 6 46 14 C44 18 36 18 30 18Z" fill="#fffaf0" stroke="#e8dcc0" stroke-width="1"/><circle cx="30" cy="17" r="3.5" fill="#fff"/><rect x="6" y="26" width="48" height="3" fill="#000" opacity=".08"/></svg></div></div><div class="inner"><img src="img/mehndi-haldi-sangeet.jpg" alt="Bride with mehndi-decorated hands beside a Mehndi Celebration sign" width="872" height="668" loading="lazy"></div></div>
     <p class="when fade d2">24 FEBRUARY 2027</p>
     <p class="day fade d3">Wednesday</p>
     <p class="place fade d3">HOTEL GANGA VATIKA &middot; VARANASI</p>
@@ -816,10 +820,10 @@ body.hero-on .art{opacity:1;transform:none}
 })();
 </script>
 <script>
-{ // ---------- Peeking Labrador: pick a new spot along the top edge each time it ducks down ----------
+{ // ---------- Peeking Labrador with a gift: pick a new spot along the top edge each time it ducks down ----------
   const peek = document.querySelector('.mhs-art .peek');
   if (peek) {
-    const img = peek.querySelector('img');
+    const img = peek.querySelector('.peek-in');
     let last = -1;
     const move = () => {
       const max = 100 - (peek.offsetWidth / peek.parentElement.offsetWidth) * 100 - 4;
