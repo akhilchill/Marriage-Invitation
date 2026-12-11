@@ -26,7 +26,7 @@
 <link rel="preload" as="image" href="img/ganesha.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Great+Vibes&family=Parisienne&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#fdf8f2; --blush:#f6e3d6; --blush-d:#ebc9b2; --lav:#c07a52; --lav-d:#9a4a2a; --sage:#b9906f;
@@ -265,6 +265,15 @@ body.hero-on .art{opacity:1;transform:none}
 .wed-card .d{font-family:var(--caps);font-weight:600;font-size:clamp(12px,3.6vw,15px);letter-spacing:.06em;color:var(--plum)}
 .wed-card .w{font-family:var(--script);font-size:clamp(20px,6vw,26px);line-height:1.05;color:var(--gold)}
 .wed-card .v{font-family:var(--caps);font-weight:600;font-size:clamp(9.5px,2.8vw,12px);letter-spacing:.1em;color:var(--ink);margin-top:3px;line-height:1.35}
+/* Ananya: square mandap picture with the date and venue on an ivory panel beneath it */
+#wedding .wed-card .bg{aspect-ratio:1;border-radius:16px 16px 0 0;background-position:center 95%}
+#wedding .wed-card .txt{position:static;height:auto;padding:16px 12px 18px;background:#fffaf2;border-radius:0 0 16px 16px}
+#wedding .wed-card .n{font-size:clamp(26px,7.6vw,32px)}
+#wedding .wed-card .d{font-size:clamp(14px,4.2vw,17px)}
+#wedding .wed-card .w{font-size:clamp(24px,7vw,30px)}
+#wedding .wed-card .v{font-size:clamp(11px,3.3vw,13px)}
+.om-line b[lang=hi]{font-family:'Tiro Devanagari Hindi',var(--caps);letter-spacing:.06em;font-size:clamp(17px,5vw,22px)}
+.shloka p[lang=hi]{font-family:'Tiro Devanagari Hindi',var(--serif);font-style:normal;font-size:clamp(16px,4.6vw,19px);line-height:1.7}
 .haldi .colours i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 2px #fffaf2,0 0 0 3px rgba(110,70,40,.25)}
 .closing .mini-g{display:block;width:84px;height:84px;margin:24px auto 0;border-radius:50%;object-fit:cover;object-position:50% 78%;
   box-shadow:0 0 0 3px #fffaf2,0 0 0 5px var(--gold),0 10px 24px rgba(110,60,70,.25)}
@@ -341,10 +350,10 @@ body.hero-on .art{opacity:1;transform:none}
   <span class="lantern" style="left:88.5%;top:49%;animation-delay:-.4s"></span>
   <canvas id="sparkle"></canvas>
   <div class="om-line">
-    <b>|| SHREE GANESHAYA NAMAH ||</b>
+    <b lang="hi">॥ श्री गणेशाय नमः ॥</b>
   </div>
   <div class="shloka">
-    <p>Vakratunda Mahakaya, Suryakoti Samaprabha,<br>Nirvighnam Kuru Me Deva, Sarva-Kaaryeshu Sarvada</p>
+    <p lang="hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
   </div>
 </div>
 
@@ -406,13 +415,12 @@ body.hero-on .art{opacity:1;transform:none}
     <h2 class="title fade d1">The Wedding</h2>
     <div class="rule fade d1">&#10086;</div>
     <div class="wed-card fade d2" role="img" aria-label="Wedding mandap illustration with the wedding date and venue">
-      <div class="bg">
-        <div class="txt">
-          <p class="n">Ananya &amp; Akhil</p>
-          <p class="d">25 FEBRUARY 2027</p>
-          <p class="w">Thursday</p>
-          <p class="v">HOTEL GANGA VATIKA<br>VARANASI</p>
-        </div>
+      <div class="bg"></div>
+      <div class="txt">
+        <p class="n">Ananya &amp; Akhil</p>
+        <p class="d">25 FEBRUARY 2027</p>
+        <p class="w">Thursday</p>
+        <p class="v">HOTEL GANGA VATIKA<br>VARANASI</p>
       </div>
     </div>
     <div class="dog-track" aria-hidden="true">
