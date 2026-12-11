@@ -78,6 +78,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #cover.open .brooch{opacity:0;transform:translate(-50%,-50%) scale(.7)}
 @keyframes pulse{50%{opacity:.4}}
 
+/* ---------- 1b. Varanasi ghats cover with golden glitter (fades through like the Ganesha swing) ---------- */
+#cover{background:#2a1a12;transition:transform 1.8s cubic-bezier(.6,0,.3,1),opacity 1.5s ease}
+#cover.open{transform:scale(1.2);opacity:0;pointer-events:none}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 55%;opacity:0;transform:scale(1.14);transform-origin:50% 60%;
+  animation:reveal 12s cubic-bezier(.2,.6,.3,1) forwards}
+.cover-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(30,16,10,.4) 0%,rgba(30,16,10,0) 30%,rgba(30,16,10,0) 75%,rgba(30,16,10,.45) 100%)}
+#cover-spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#cover .cover-names{top:9%}
+#cover .cover-names .n{background:none;-webkit-text-fill-color:#ffe9c9;color:#ffe9c9;
+  filter:none;text-shadow:0 0 18px rgba(255,190,110,.75),0 2px 6px rgba(40,20,10,.6)}
+#cover .cover-names .amp{color:#f6cf9a;text-shadow:0 2px 6px rgba(40,20,10,.6)}
+#cover .cover-tap{color:#fff3e2;text-shadow:0 1px 6px rgba(40,20,10,.8)}
+@media (prefers-reduced-motion:reduce){.cover-img{animation:none;opacity:1;transform:none}}
+
 /* ---------- 2. Ganesha on the flower swing ---------- */
 #stage{position:fixed;inset:0;z-index:50;overflow:hidden;background:#fbf1e6;transition:transform 1.8s cubic-bezier(.6,0,.3,1),opacity 1.5s ease}
 #stage.through{transform:scale(1.2);opacity:0;pointer-events:none}
@@ -265,125 +280,14 @@ body.hero-on .art{opacity:1;transform:none}
 
 <!-- 1. Ivory satin doors -->
 <div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
-  <div class="door l"><svg class="lace" aria-hidden="true"><rect width="100%" height="100%" fill="url(#lace)"/></svg></div>
-  <div class="door r"><svg class="lace" aria-hidden="true"><rect width="100%" height="100%" fill="url(#lace)"/></svg></div>
+  <img class="cover-img" src="img/cover-varanasi.jpg" alt="Sunrise over the ghats of Varanasi" width="1000" height="1400">
+  <div class="cover-shade"></div>
+  <canvas id="cover-spark"></canvas>
   <div class="cover-names">
     <span class="n gold-text">Akhil</span>
     <span class="amp">&amp;</span>
     <span class="n gold-text">Ananya</span>
   </div>
-  <svg class="brooch" viewBox="-72 -88 144 176" aria-hidden="true">
-    <g id="brooch">
-      <circle r="60" fill="rgba(90,50,25,.18)" transform="translate(0 5)"/>
-      <circle cx="0.0" cy="-54.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="14.0" cy="-52.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="27.0" cy="-46.8" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="38.2" cy="-38.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="46.8" cy="-27.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="52.2" cy="-14.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="54.0" cy="-0.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="52.2" cy="14.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="46.8" cy="27.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="38.2" cy="38.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="27.0" cy="46.8" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="14.0" cy="52.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="0.0" cy="54.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-14.0" cy="52.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-27.0" cy="46.8" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-38.2" cy="38.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-46.8" cy="27.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-52.2" cy="14.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-54.0" cy="0.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-52.2" cy="-14.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-46.8" cy="-27.0" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-38.2" cy="-38.2" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-27.0" cy="-46.8" r="7.2" fill="url(#roseGold)"/>
-      <circle cx="-14.0" cy="-52.2" r="7.2" fill="url(#roseGold)"/>
-      <circle r="54" fill="url(#roseGold)"/>
-      <circle cx="0.0" cy="-56.5" r="1.5" fill="#fff6ec"/>
-      <circle cx="14.6" cy="-54.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="28.2" cy="-48.9" r="1.5" fill="#fff6ec"/>
-      <circle cx="40.0" cy="-40.0" r="1.5" fill="#fff6ec"/>
-      <circle cx="48.9" cy="-28.3" r="1.5" fill="#fff6ec"/>
-      <circle cx="54.6" cy="-14.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="56.5" cy="-0.0" r="1.5" fill="#fff6ec"/>
-      <circle cx="54.6" cy="14.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="48.9" cy="28.2" r="1.5" fill="#fff6ec"/>
-      <circle cx="40.0" cy="40.0" r="1.5" fill="#fff6ec"/>
-      <circle cx="28.2" cy="48.9" r="1.5" fill="#fff6ec"/>
-      <circle cx="14.6" cy="54.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="0.0" cy="56.5" r="1.5" fill="#fff6ec"/>
-      <circle cx="-14.6" cy="54.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="-28.3" cy="48.9" r="1.5" fill="#fff6ec"/>
-      <circle cx="-40.0" cy="40.0" r="1.5" fill="#fff6ec"/>
-      <circle cx="-48.9" cy="28.3" r="1.5" fill="#fff6ec"/>
-      <circle cx="-54.6" cy="14.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="-56.5" cy="0.0" r="1.5" fill="#fff6ec"/>
-      <circle cx="-54.6" cy="-14.6" r="1.5" fill="#fff6ec"/>
-      <circle cx="-48.9" cy="-28.3" r="1.5" fill="#fff6ec"/>
-      <circle cx="-40.0" cy="-40.0" r="1.5" fill="#fff6ec"/>
-      <circle cx="-28.3" cy="-48.9" r="1.5" fill="#fff6ec"/>
-      <circle cx="-14.6" cy="-54.6" r="1.5" fill="#fff6ec"/>
-      <circle r="49.5" fill="#fdf8f2"/>
-      <circle cx="0.0" cy="-46.5" r="1.9" fill="url(#pearl)"/>
-      <circle cx="7.3" cy="-45.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="14.4" cy="-44.2" r="1.9" fill="url(#pearl)"/>
-      <circle cx="21.1" cy="-41.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="27.3" cy="-37.6" r="1.9" fill="url(#pearl)"/>
-      <circle cx="32.9" cy="-32.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="37.6" cy="-27.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="41.4" cy="-21.1" r="1.9" fill="url(#pearl)"/>
-      <circle cx="44.2" cy="-14.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="45.9" cy="-7.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="46.5" cy="-0.0" r="1.9" fill="url(#pearl)"/>
-      <circle cx="45.9" cy="7.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="44.2" cy="14.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="41.4" cy="21.1" r="1.9" fill="url(#pearl)"/>
-      <circle cx="37.6" cy="27.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="32.9" cy="32.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="27.3" cy="37.6" r="1.9" fill="url(#pearl)"/>
-      <circle cx="21.1" cy="41.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="14.4" cy="44.2" r="1.9" fill="url(#pearl)"/>
-      <circle cx="7.3" cy="45.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="0.0" cy="46.5" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-7.3" cy="45.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-14.4" cy="44.2" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-21.1" cy="41.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-27.3" cy="37.6" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-32.9" cy="32.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-37.6" cy="27.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-41.4" cy="21.1" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-44.2" cy="14.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-45.9" cy="7.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-46.5" cy="0.0" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-45.9" cy="-7.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-44.2" cy="-14.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-41.4" cy="-21.1" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-37.6" cy="-27.3" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-32.9" cy="-32.9" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-27.3" cy="-37.6" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-21.1" cy="-41.4" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-14.4" cy="-44.2" r="1.9" fill="url(#pearl)"/>
-      <circle cx="-7.3" cy="-45.9" r="1.9" fill="url(#pearl)"/>
-      <circle r="43" fill="url(#roseGold)"/>
-      <circle r="40" fill="url(#enamel)"/>
-      <circle r="36.5" fill="none" stroke="#e9c9a8" stroke-width=".6" stroke-dasharray="1.4 2"/>
-      <circle r="40" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
-      <text y="6" text-anchor="middle" font-family="Parisienne, cursive" font-size="24" fill="url(#champagne)">A<tspan font-size="13" dy="-3" dx="1">&amp;</tspan><tspan dy="3" dx="1">A</tspan></text>
-      <path d="M-15 19 H-4 M4 19 H15" stroke="#e9c9a8" stroke-width=".8"/><path d="M0 16 L3 19 L0 22 L-3 19 Z" fill="#e9c9a8"/>
-      <path d="M0 -28 l2 3 l-2 3 l-2 -3 z" fill="#e9c9a8"/>
-      <circle cx="0.0" cy="-54.0" r="7.5" fill="url(#roseGold)"/><polygon points="5.5,-54.0 3.9,-50.1 0.0,-48.5 -3.9,-50.1 -5.5,-54.0 -3.9,-57.9 -0.0,-59.5 3.9,-57.9" fill="url(#crystal)" stroke="#8f8a84" stroke-width=".5"/><circle cx="-1.6" cy="-55.8" r="1.4" fill="#fff"/>
-      <circle cx="54.0" cy="-0.0" r="7.5" fill="url(#roseGold)"/><polygon points="59.5,-0.0 57.9,3.9 54.0,5.5 50.1,3.9 48.5,-0.0 50.1,-3.9 54.0,-5.5 57.9,-3.9" fill="url(#crystal)" stroke="#8f8a84" stroke-width=".5"/><circle cx="52.4" cy="-1.8" r="1.4" fill="#fff"/>
-      <circle cx="0.0" cy="54.0" r="7.5" fill="url(#roseGold)"/><polygon points="5.5,54.0 3.9,57.9 0.0,59.5 -3.9,57.9 -5.5,54.0 -3.9,50.1 0.0,48.5 3.9,50.1" fill="url(#crystal)" stroke="#8f8a84" stroke-width=".5"/><circle cx="-1.6" cy="52.2" r="1.4" fill="#fff"/>
-      <circle cx="-54.0" cy="0.0" r="7.5" fill="url(#roseGold)"/><polygon points="-48.5,0.0 -50.1,3.9 -54.0,5.5 -57.9,3.9 -59.5,0.0 -57.9,-3.9 -54.0,-5.5 -50.1,-3.9" fill="url(#crystal)" stroke="#8f8a84" stroke-width=".5"/><circle cx="-55.6" cy="-1.8" r="1.4" fill="#fff"/>
-      <circle cy="-69" r="3.6" fill="url(#pearl)"/>
-      <path d="M0 -74 l4.5 -6 l-4.5 -9 l-4.5 9 z" fill="url(#crystal)" stroke="#a9adb4" stroke-width=".5"/>
-      <circle cy="69" r="3.6" fill="url(#pearl)"/>
-      <path d="M0 74 l4.5 6 l-4.5 9 l-4.5 -9 z" fill="url(#crystal)" stroke="#a9adb4" stroke-width=".5"/>
-    </g>
-    <path class="glint" d="M-40 -40 l1.5 4.5 l4.5 1.5 l-4.5 1.5 l-1.5 4.5 l-1.5 -4.5 l-4.5 -1.5 l4.5 -1.5 z" fill="#fff"/>
-    <path class="glint b" d="M34 30 l1.2 3.6 l3.6 1.2 l-3.6 1.2 l-1.2 3.6 l-1.2 -3.6 l-3.6 -1.2 l3.6 -1.2 z" fill="#fff"/>
-  </svg>
   <p class="cover-tap">TAP TO OPEN</p>
 </div>
 
@@ -602,6 +506,32 @@ body.hero-on .art{opacity:1;transform:none}
     })();
   }
 
+  // ---------- Golden glitter on the cover ----------
+  const cvs = $('cover-spark'), cvx = cvs.getContext('2d');
+  let cSparks = [], cOn = !reduced;
+  if (cOn) {
+    sizeCanvas(cvs, cvx);
+    addEventListener('resize', () => sizeCanvas(cvs, cvx));
+    (function cframe() {
+      if (!cOn) { cvx.clearRect(0, 0, innerWidth, innerHeight); return; }
+      if (cSparks.length < 90 && Math.random() < .6) {
+        cSparks.push({ x: innerWidth * Math.random(), y: innerHeight * (.25 + Math.random() * .7), r: .6 + Math.random() * 1.9,
+          vy: -.25 - Math.random() * .6, vx: (Math.random() - .5) * .3, life: 0, max: 120 + Math.random() * 160 });
+      }
+      cvx.clearRect(0, 0, innerWidth, innerHeight);
+      cSparks = cSparks.filter(p => ++p.life < p.max);
+      for (const p of cSparks) {
+        p.x += p.vx; p.y += p.vy;
+        const a = Math.sin(Math.PI * p.life / p.max);
+        cvx.globalAlpha = a; cvx.fillStyle = '#ffd89a';
+        cvx.beginPath(); cvx.arc(p.x, p.y, p.r, 0, 6.283); cvx.fill();
+        cvx.globalAlpha = a * .3; cvx.fillStyle = '#fff1d6'; cvx.beginPath(); cvx.arc(p.x, p.y, p.r * 3.5, 0, 6.283); cvx.fill();
+      }
+      cvx.globalAlpha = 1;
+      requestAnimationFrame(cframe);
+    })();
+  }
+
   // ---------- Opening: curtains -> Ganesha -> couple ----------
   const cover = $('cover'), stage = $('stage');
   let opened = false, entered = false, autoEnter;
@@ -612,7 +542,7 @@ body.hero-on .art{opacity:1;transform:none}
     cover.classList.add('open');
     stage.classList.add('live');
     sparkle();
-    setTimeout(() => cover.classList.add('gone'), reduced ? 50 : 2400);
+    setTimeout(() => { cover.classList.add('gone'); cOn = false; }, reduced ? 50 : 2400);
     setTimeout(() => stage.classList.add('glow'), reduced ? 100 : 3800);
     autoEnter = setTimeout(enter, reduced ? 1500 : 8000);
   }
