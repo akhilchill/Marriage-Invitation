@@ -216,6 +216,19 @@ body.hero-on .art{opacity:1;transform:none}
 .mhs-art{border-radius:22px}.mhs-art .inner{border-radius:16px}
 .haldi .dress{font-family:var(--script);font-size:32px;line-height:1.1;color:#b8891f;margin-top:26px}
 .haldi .dress+.colours{margin-top:8px}
+/* ---------- Little black Labrador running across the Mehndi, Haldi & Sangeet section ---------- */
+.dog-track{position:relative;height:60px;margin:20px -24px 0;overflow:hidden}
+.dog{position:absolute;bottom:0;left:-90px;width:78px;animation:dogrun 8s linear infinite}
+.dog svg{display:block;width:100%;height:auto;overflow:visible}
+.dog-body{animation:dogbob .36s ease-in-out infinite alternate}
+.dog .leg{transform-box:fill-box;transform-origin:50% 10%;animation:dogleg .36s ease-in-out infinite alternate}
+.dog .leg.bk,.dog .leg.fr2{animation-direction:alternate-reverse}
+.dog .tail{transform-box:fill-box;transform-origin:100% 100%;animation:dogtail .3s ease-in-out infinite alternate}
+@keyframes dogrun{from{left:-90px}to{left:calc(100% + 10px)}}
+@keyframes dogbob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes dogleg{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+@keyframes dogtail{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.dog,.dog-body,.dog .leg,.dog .tail{animation:none}.dog{left:calc(50% - 39px)}}
 /* ---------- Wedding card (mandap background) ---------- */
 .wed-card{position:relative;width:min(88vw,430px);margin:18px auto 0;padding:7px;border-radius:22px;
   background:linear-gradient(135deg,#7d5538,#e3bf9c 25%,#f8e6d4 45%,#c08e6a 65%,#efd2b8 85%,#7d5538);box-shadow:0 22px 50px rgba(110,60,70,.25)}
@@ -361,6 +374,32 @@ body.hero-on .art{opacity:1;transform:none}
     <a class="pill fade d4" href="https://maps.app.goo.gl/WCZacEWx8HoUBStY6?g_st=iw" target="_blank" rel="noopener">&#128205; GET DIRECTIONS</a>
     <p class="dress fade d4">Dress Code</p>
     <div class="colours fade d4"><span><i style="background:#6b8e3d"></i>GREEN</span></div>
+    <div class="dog-track" aria-hidden="true">
+      <div class="dog">
+        <svg viewBox="0 0 120 70">
+          <ellipse class="dog-shadow" cx="60" cy="66" rx="34" ry="3.5" fill="rgba(60,40,20,.18)"/>
+          <g class="dog-body">
+            <path class="tail" d="M31 30 C22 26 16 20 12 13" fill="none" stroke="#1c1c1c" stroke-width="5" stroke-linecap="round"/>
+            <g class="leg bk"><rect x="33" y="36" width="7" height="24" rx="3.5" fill="#141414"/></g>
+            <g class="leg fr"><rect x="79" y="36" width="7" height="24" rx="3.5" fill="#141414"/></g>
+            <ellipse cx="58" cy="34" rx="30" ry="13" fill="#1f1f1f"/>
+            <path d="M78 28 C84 18 88 14 92 14 L96 30 C90 38 84 40 78 40Z" fill="#1f1f1f"/>
+            <ellipse cx="92" cy="21" rx="12" ry="10" fill="#222"/>
+            <ellipse cx="104" cy="25" rx="9" ry="5.8" fill="#222"/>
+            <circle cx="112" cy="23.5" r="2.4" fill="#000"/>
+            <path d="M85 15 C80 18 80 28 84 32 C88 30 89 21 88 16Z" fill="#0e0e0e"/>
+            <circle cx="96" cy="18.5" r="1.6" fill="#fff"/><circle cx="96.4" cy="18.6" r="1" fill="#2a1a10"/>
+            <path d="M101 29 C104 31 108 31 110 29" fill="none" stroke="#000" stroke-width="1" stroke-linecap="round"/>
+            <path class="tongue" d="M104 30 C104 35 108 35 108 30Z" fill="#e86a7a"/>
+            <path d="M83 20 C87 28 89 33 86 39" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="87" cy="37" r="2" fill="#e7c34b"/>
+            <ellipse cx="55" cy="26" rx="18" ry="3.5" fill="#fff" opacity=".12"/>
+            <g class="leg bk2"><rect x="40" y="37" width="7" height="24" rx="3.5" fill="#1f1f1f"/></g>
+            <g class="leg fr2"><rect x="72" y="37" width="7" height="24" rx="3.5" fill="#1f1f1f"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
   </section>
 
   <section class="sec wedding" id="wedding">
