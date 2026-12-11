@@ -199,6 +199,10 @@ body.hero-on .art{opacity:1;transform:none}
 .haldi .note{margin-top:14px}
 .haldi .colours{display:flex;justify-content:center;gap:18px;margin-top:16px;font-family:var(--caps);font-size:10.5px;letter-spacing:.18em;color:var(--soft)}
 .family-art{margin-top:26px;border-radius:22px}.family-art .inner{border-radius:16px}
+.haldi-round{position:relative;width:min(86vw,400px);aspect-ratio:1;margin:18px auto 0}
+.haldi-round img{position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:50%;object-fit:cover;object-position:50% 30%;
+  box-shadow:0 14px 34px rgba(110,80,30,.25)}
+.haldi-round .wreath{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 /* ---------- Wedding card (mandap background) ---------- */
 .wed-card{position:relative;width:min(88vw,430px);margin:18px auto 0;padding:7px;border-radius:22px;
   background:linear-gradient(135deg,#7d5538,#e3bf9c 25%,#f8e6d4 45%,#c08e6a 65%,#efd2b8 85%,#7d5538);box-shadow:0 22px 50px rgba(110,60,70,.25)}
@@ -447,7 +451,19 @@ body.hero-on .art{opacity:1;transform:none}
     <p class="lead fade">THE GROOM'S FAMILY INVITES YOU</p>
     <h2 class="title fade d1">Akhil's Haldi</h2>
     <div class="rule fade d1">&#10047;</div>
-    <div class="art haldi-art fade d2"><div class="inner"><img src="img/haldi-couple-knee.jpg" alt="Akhil and Ananya in yellow Haldi outfits under a floral mandap" width="800" height="880" loading="lazy"></div></div>
+    <div class="haldi-round fade d2">
+      <img src="img/haldi-couple-knee.jpg" alt="Akhil and Ananya in yellow Haldi outfits under a floral mandap" width="800" height="880" loading="lazy">
+      <svg class="wreath" viewBox="-200 -200 400 400" aria-hidden="true">
+        <defs>
+          <g id="hleaf"><path d="M0 0 C9 -10 24 -11 34 -5 C24 3 11 6 0 0Z" fill="#a1a678" stroke="#7e8964" stroke-width=".8"/><path d="M3 0 L30 -5" stroke="#f6f0e7" stroke-width=".8" opacity=".9"/></g>
+          <g id="hflower"><circle r="7.5" fill="#e7c34b"/><circle r="7.5" fill="none" stroke="#c9a03a" stroke-width="1"/><circle r="3" fill="#a97942"/></g>
+        </defs>
+        <circle r="163" fill="none" stroke="url(#goldFill)" stroke-width="4"/>
+        <circle r="168" fill="none" stroke="#e5d0a4" stroke-width="1"/>
+        <use href="#hleaf" transform="rotate(0.0) translate(0 -171) rotate(118) scale(1.15)"/><use href="#hleaf" transform="rotate(12.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(24.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(36.0) translate(0 -171) rotate(62) scale(1.15)"/><use href="#hleaf" transform="rotate(48.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(60.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(72.0) translate(0 -171) rotate(118) scale(1.15)"/><use href="#hleaf" transform="rotate(84.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(96.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(108.0) translate(0 -171) rotate(62) scale(1.15)"/><use href="#hleaf" transform="rotate(120.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(132.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(144.0) translate(0 -171) rotate(118) scale(1.15)"/><use href="#hleaf" transform="rotate(156.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(168.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(180.0) translate(0 -171) rotate(62) scale(1.15)"/><use href="#hleaf" transform="rotate(192.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(204.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(216.0) translate(0 -171) rotate(118) scale(1.15)"/><use href="#hleaf" transform="rotate(228.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(240.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(252.0) translate(0 -171) rotate(62) scale(1.15)"/><use href="#hleaf" transform="rotate(264.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(276.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(288.0) translate(0 -171) rotate(118) scale(1.15)"/><use href="#hleaf" transform="rotate(300.0) translate(0 -171) rotate(62) scale(1)"/><use href="#hleaf" transform="rotate(312.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(324.0) translate(0 -171) rotate(62) scale(1.15)"/><use href="#hleaf" transform="rotate(336.0) translate(0 -171) rotate(118) scale(1)"/><use href="#hleaf" transform="rotate(348.0) translate(0 -171) rotate(62) scale(1)"/>
+        <use href="#hflower" transform="rotate(0) translate(0 -178)"/><use href="#hflower" transform="rotate(90) translate(0 -178)"/><use href="#hflower" transform="rotate(180) translate(0 -178)"/><use href="#hflower" transform="rotate(270) translate(0 -178)"/><use href="#hflower" transform="rotate(45) translate(0 -178)"/><use href="#hflower" transform="rotate(135) translate(0 -178)"/><use href="#hflower" transform="rotate(225) translate(0 -178)"/><use href="#hflower" transform="rotate(315) translate(0 -178)"/>
+      </svg>
+    </div>
     <p class="when fade d2">23 FEBRUARY 2027</p>
     <p class="day fade d3">Tuesday</p>
     <p class="hour fade d3">10:00 AM</p>
